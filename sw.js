@@ -28,7 +28,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // The page itself: try the network first, fall back to the saved copy offline.
+  // The page itself: try the network first (to get updates), fall back to the saved copy offline.
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
